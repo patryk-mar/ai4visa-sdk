@@ -288,38 +288,7 @@ export default function CaseDetails(props: CaseDetailsProps) {
     setShowPega(true);
   };
 
-  const updateCase = (ids: string, saveDT: string, newData: Partial<ChangeGoal>) => {
-    setLogIssues(prev => prev.map(item => (item.pzInsKey === ids ? { ...item, ...newData } : item)));
 
-    // const caseID = "TGB-IMMIGRAT-WORK " + id;
-    // const caseID = 'OMS4-IMMIGRAT_4-WORK V-5045';
-
-    const caseID = ids;
-    const context = 'app/primary_1';
-
-    PCore.getDataApiUtils()
-      .getCaseEditLock(caseID, context)
-      .then(response => {
-        console.log(response.data);
-      })
-      .catch(error => {
-        console.log(error);
-      });
-
-    const changeSet = { [caseID]: newData };
-    const eTag = formatDate(saveDT);
-    console.log(eTag);
-    console.log(id);
-
-    PCore.getDataApiUtils()
-      .updateCaseEditFieldsData(caseID, changeSet, eTag, context)
-      .then(response => {
-        console.log('case updated with: ', response);
-      })
-      .catch(error => {
-        console.log(error);
-      });
-  };
 
   function formatDate(input: string): string {
     const date = new Date(input);
@@ -364,12 +333,7 @@ export default function CaseDetails(props: CaseDetailsProps) {
                   <TableCell component='th' scope='row'>
                     <Button
                       variant='contained'
-                      onClick={() =>
-                        updateCase(log.pzInsKey, log.pxSaveDateTime, {
-                          pyLabel: 'Approved',
-                          pyDescription: 'Approved as of '
-                        })
-                      }
+
                     >
                       {log.pyID}
                     </Button>
