@@ -7,18 +7,18 @@
 
     "mashupClient_comment": "Client ID and Client secret from the OAuth 2.0 Client Registration record used for mashup use case",
     "mashupClient_comment2": "See SDK Guide for instructions on how to generate and obtain the proper values for the following entries",
-    "mashupClientId": "25795373220702300272",
+    "mashupClientId": "56975508968923159900",
     "mashupUserIdentifier": "customer@mediaco",
-    "mashupClient_comment3": "Note: mashupPassword requires Base64 encoding",
+    "mashupClient_comment3": "Note: mashupPassword requires Base64 encoding - 25795373220702300272",
     "mashupPassword": "",
 
     "portalClientId_comment": "Client ID from the OAuth 2.0 Client Registration record used for portal use case",
-    "portalClientId": "25795373220702300272"
+    "portalClientId": "56975508968923159900"
   },
 
   "serverConfig": {
     "infinityRestServerUrl_comment": "Full path to Infinity REST server",
-    "infinityRestServerUrl": "https://localhost:1080/prweb",
+    "infinityRestServerUrl": "https://ai4process04.pegalabs.io/prweb/",
 
     "appAlias_comment": "appAlias of the application which operators will be accessing (e.g., MediaCo)",
     "appAlias": "",

@@ -1,16 +1,19 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import { useEffect, useMemo, useState } from 'react';
-import { Typography } from '@mui/material';
+import { useEffect, useState } from 'react';
+
 import { makeStyles } from '@mui/styles';
-import { getSdkConfig } from '@pega/auth/lib/sdk-auth-manager';
+// import { getSdkConfig } from '@pega/auth/lib/sdk-auth-manager';
 
-import StoreContext from '@pega/react-sdk-components/lib/bridge/Context/StoreContext';
-import createPConnectComponent from '@pega/react-sdk-components/lib/bridge/react_pconnect';
+// import StoreContext from '@pega/react-sdk-components/lib/bridge/Context/StoreContext';
+// import createPConnectComponent from '@pega/react-sdk-components/lib/bridge/react_pconnect';
 
-import ShoppingOptionCard from '../ShoppingOptionCard';
-import ResolutionScreen from '../ResolutionScreen';
-import { shoppingOptions } from '../utils';
+// import ShoppingOptionCard from '../ShoppingOptionCard';
 
+import FourStackedContainers from '../FourStackedContainers';
+
+// import { shoppingOptions } from '../utils';
+
+/**
 function RootComponent(props) {
   const PegaConnectObj = createPConnectComponent();
   const thePConnObj = <PegaConnectObj {...props} />;
@@ -21,13 +24,13 @@ function RootComponent(props) {
    * VRS: Attempted to remove displayOnlyFA but it presently handles various components which
    * SDK does not yet support, so all those need to be fixed up before it can be removed.
    * To be done in a future sprint.
-   */
+
   const contextValue = useMemo(() => {
     return { store: PCore.getStore(), displayOnlyFA: true };
   }, [PCore.getStore()]);
 
   return <StoreContext.Provider value={contextValue}>{thePConnObj}</StoreContext.Provider>;
-}
+} */
 
 const useStyles = makeStyles(() => ({
   embedMainScreen: {
@@ -42,7 +45,12 @@ const useStyles = makeStyles(() => ({
   },
   embedShoppingOptions: {
     display: 'flex',
-    justifyContent: 'space-evenly'
+    justifyContent: 'space-evenly',
+    margin: '40px'
+  },
+  embedShoppingOptionsNew: {
+    width: '100%',
+    textAlign: 'center'
   },
   pegaPartInfo: {
     display: 'flex',
@@ -71,6 +79,10 @@ const useStyles = makeStyles(() => ({
   pegaPartAccompanimentImage: {
     width: '100%',
     borderRadius: '10px'
+  },
+  flexContainer: {
+    display: 'flex',
+    flexDirection: 'row'
   }
 }));
 
@@ -79,13 +91,18 @@ interface MainScreenProps {}
 export default function MainScreen(props: MainScreenProps) {
   const classes = useStyles();
 
-  const [showPega, setShowPega] = useState(false);
+  // const [showPega, setShowPega] = useState(false);
   const [showTriplePlayOptions, setShowTriplePlayOptions] = useState(true);
-  const [showResolution, setShowResolution] = useState(false);
+  // const [showResolution, setShowResolution] = useState(false);
+
+  // const actions = getPConnect().getActions();
+  // const actions = PConnect.getActions();
+  console.log(props);
 
   useEffect(() => {
     // Subscribe to the EVENT_CANCEL event to handle the assignment cancellation
     PCore.getPubSubUtils().subscribe(PCore.getConstants().PUB_SUB_EVENTS.EVENT_CANCEL, () => cancelAssignment(), 'cancelAssignment');
+    console.log('use effect');
 
     // Subscribe to the END_OF_ASSIGNMENT_PROCESSING event to handle assignment completion
     PCore.getPubSubUtils().subscribe(
@@ -103,12 +120,12 @@ export default function MainScreen(props: MainScreenProps) {
 
   const cancelAssignment = () => {
     setShowTriplePlayOptions(true);
-    setShowPega(false);
+    // setShowPega(false);
   };
 
   const assignmentFinished = () => {
-    setShowResolution(true);
-    setShowPega(false);
+    // setShowResolution(true);
+    // setShowPega(false);
   };
 
   /**
@@ -116,16 +133,19 @@ export default function MainScreen(props: MainScreenProps) {
    *
    * @param {Event} event - The event object triggered by the 'Shop Now' action.
    */
+  /*
   const onShopNow = async (optionClicked: string) => {
     const sLevel = optionClicked;
 
     // Update the UI state to show pega container
     setShowTriplePlayOptions(false);
-    setShowPega(true);
+    // setShowPega(true);
 
     // Get the SDK configuration
-    const sdkConfig = await getSdkConfig();
-    let mashupCaseType = sdkConfig.serverConfig.appMashupCaseType;
+    // const sdkConfig = await getSdkConfig();
+
+    // let mashupCaseType = sdkConfig.serverConfig.appMashupCaseType;
+    let mashupCaseType = 'DIXL-MediaCo-Work-LogIssue';
 
     // If mashupCaseType is null or undefined, get the first case type from the environment info
     if (!mashupCaseType) {
@@ -151,48 +171,33 @@ export default function MainScreen(props: MainScreenProps) {
         // eslint-disable-next-line no-console
         console.log('createCase rendering is complete');
       });
-  };
+  }; */
 
   function getShowTriplePlayOptionsMarkup() {
     const theBanner = (
       <div className={classes.embedMainScreen}>
-        <div className={classes.embedBanner}>
-          <Typography variant='h5'>Combine TV, Internet, and Voice for the best deal</Typography>
-        </div>
+        <div className={classes.embedBanner} />
       </div>
     );
 
-    const theOptions = shoppingOptions.map((option, index) => {
-      return <ShoppingOptionCard key={option.level} {...shoppingOptions[index]} onClick={onShopNow} />;
-    });
+    // const theOptions = shoppingOptions.map((option, index) => {
+    //  return <ShoppingOptionCard key={option.level} {...shoppingOptions[index]} onClick={onShopNow} />;
+    // });
+
+    // const homeStackedContainers = shoppingOptions.map((option, index) => {
+    //  return <FourStackedContainers />;
+    // });
 
     return (
-      <>
+      <div>
         {theBanner}
-        <div className={classes.embedShoppingOptions}>{theOptions}</div>
-      </>
+        <div className={classes.embedShoppingOptionsNew}>
+          {' '}
+          <FourStackedContainers />
+        </div>
+      </div>
     );
   }
 
-  return (
-    <>
-      {showTriplePlayOptions ? getShowTriplePlayOptionsMarkup() : null}
-      {showResolution ? <ResolutionScreen /> : null}
-      {showPega ? (
-        <div className={classes.pegaPartInfo}>
-          <div className={classes.pegaPartPega} id='pega-part-of-page'>
-            <RootComponent {...props} />
-            <br />
-            <div className={classes.pegaPartText}> * - required fields</div>
-          </div>
-          <div className={classes.pegaPartAccompaniment}>
-            <div className={classes.pegaPartAccompanimentText}>We need to gather a little information about you.</div>
-            <div>
-              <img src='../../../assets/img/cableinfo.jpg' className={classes.pegaPartAccompanimentImage} />
-            </div>
-          </div>
-        </div>
-      ) : null}
-    </>
-  );
+  return <>{showTriplePlayOptions ? getShowTriplePlayOptionsMarkup() : null}</>;
 }

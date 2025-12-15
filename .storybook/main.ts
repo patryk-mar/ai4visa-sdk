@@ -29,6 +29,7 @@ const config = {
       );
       config.resolve.alias['@pega/react-sdk-components/lib/components/helpers/state-utils'] = path.resolve(__dirname, '../__mocks__/state-utils.tsx');
       config.resolve.alias['@pega/auth/lib/sdk-auth-manager'] = path.resolve(__dirname, '../__mocks__/authManager.tsx');
+      config.resolve.fullySpecified = false;
     }
 
     if (config.module) {
@@ -47,8 +48,9 @@ const config = {
           exclude: /node_modules/
         }
       );
+      config.resolve.fullySpecified = false;
     }
-
+    config.resolve.fullySpecified = false;
     return config;
   }
 };

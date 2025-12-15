@@ -1,5 +1,7 @@
 import { createTheme } from '@mui/material';
 import { Theme } from '@mui/material/styles';
+// import { defaultThemeProp } from '@pega/cosmos-react-core';
+// import styled, { css } from 'styled-components';
 
 /**
  * Since makeStyles is now exported from @mui/styles package which does not know about Theme in the core package.
@@ -8,6 +10,16 @@ import { Theme } from '@mui/material/styles';
 declare module '@mui/styles/defaultTheme' {
   interface DefaultTheme extends Theme {}
 }
+
+// type CosmosTheme = typeof defaultThemeProp.theme; // infer type from the default theme
+/*
+const StyledContainer = styled.div<{ theme: CosmosTheme }>`
+  ${({ theme }) => css`
+    background-color: ${theme.base.palette['brand-primary']};
+    color: ${theme.base.palette['text-primary']};
+  `}
+`;
+*/
 
 // eslint-disable-next-line import/prefer-default-export
 export const theme = createTheme({
@@ -24,17 +36,22 @@ export const theme = createTheme({
     }
   },
   palette: {
-    primary: {
-      contrastText: '#fff',
-      dark: '#303f9f',
-      light: '#7986cb',
-      main: '#3f51b5'
-    },
     secondary: {
       contrastText: '#fff',
-      dark: '#c51162',
-      light: '#ff4081',
-      main: '#f50057'
+      dark: '#276976ff',
+      light: '#264e65ff',
+      main: '#10495dff'
+    },
+    primary: {
+      contrastText: '#fff',
+      dark: '#352064ff',
+      light: '#441785ff',
+      main: '#5C4CA4'
+      // : '#252C32'
+    },
+    info: {
+      main: '#252C32',
+      light: '#ffffffff'
     }
   }
 });

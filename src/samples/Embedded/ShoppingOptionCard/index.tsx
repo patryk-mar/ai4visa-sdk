@@ -4,7 +4,9 @@ const useStyles = makeStyles(theme => ({
   swatchHeader: {
     display: 'flex',
     flexDirection: 'row',
-    backgroundColor: '#333000'
+    backgroundColor: '#333000',
+    marginLeft: '10px',
+    marginRight: '10px'
   },
   swatchPackage: {
     display: 'flex',
@@ -53,7 +55,9 @@ const useStyles = makeStyles(theme => ({
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
-    paddingBottom: '20px'
+    paddingBottom: '20px',
+    marginLeft: '10px',
+    marginRight: '10px'
   },
   swatchBanner: {
     letterSpacing: 'normal',

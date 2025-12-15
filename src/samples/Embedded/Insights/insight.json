@@ -1,0 +1,74 @@
+{
+  "query": {
+    "filters": [],
+    "calculations": [],
+    "sort": [],
+    "groups": [],
+    "columns": [],
+    "aggregations": []
+  },
+  "isDefaultWorkList": true,
+  "type": "raw",
+  "classID": "OMS4-Immigrat_4-Data-ApplicantProfile",
+  "className": "OMS4-Immigrat_4-Data-ApplicantProfile",
+  "defaultListDataView": "D_ApplicantProfileList",
+  "objectType": "Data",
+  "classType": "Concrete",
+  "isNonQueryableDP": false,
+  "details": {
+    "showTitle": false,
+    "title": "",
+    "titleAlignment": "LEFT"
+  },
+  "settings": {
+    "conditionalStyleFormats": [],
+    "conditionalStyleFormatsConfig": {},
+    "persistedInfo": {
+      "version": "v1",
+      "columnWidths": {
+        "Address": 282,
+        "Birthdate": 126,
+        "Email": 243,
+        "Name": 149,
+        "Phone": 130
+      },
+      "customFields": [],
+      "allGroupsExpanded": true,
+      "visibleColumns": ["Address", "Birthdate", "Email", "Name", "Phone"]
+    },
+    "renderers": {
+      "columns": {}
+    },
+    "personalization": {
+      "enabled": false
+    },
+    "actions": {
+      "create": {
+        "enabled": true
+      },
+      "edit": {
+        "enabled": true
+      },
+      "bulkActions": {
+        "enabled": false
+      },
+      "reorder": {
+        "enabled": false
+      },
+      "delete": {
+        "enabled": true
+      },
+      "import": {
+        "enabled": false
+      }
+    },
+    "aliases": {
+      "columns": {}
+    },
+    "promotedFilters": [],
+    "promotedFiltersConfig": {
+      "cascade": false
+    }
+  },
+  "sharedWithList": []
+}

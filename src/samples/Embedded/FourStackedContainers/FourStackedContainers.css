@@ -1,0 +1,15 @@
+.container {
+  display: grid;
+  gap: 12px; /* spacing between containers */
+  margin: 20px; /* 20px outer margin */
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px; /* rounded corners */
+  padding: 16px;
+  min-height: 80px;
+  background-image: url('/assets/img/Acer_Wallpaper_03_3840x2400.jpg');
+  background-size: cover;
+  background-position: center;
+}
