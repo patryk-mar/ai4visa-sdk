@@ -97,17 +97,6 @@ export default function Header() {
   }`; */
 
   useEffect(() => {
-    // Subscribe
-    const subId = PCore.getMessagingServiceManager().subscribe(
-      {
-        matcher: 'CASE_CREATED',
-        criteria: { caseClass: 'OMS4-Immigrat_4-Work-VisaApplication' }
-      },
-      (message: any) => {
-        console.log(message);
-        notify(message.message.ID);
-      }
-    );
 
     const dataViewName = 'D_LatestVisaApplication';
 
@@ -141,9 +130,7 @@ export default function Header() {
 
     // Cleanup (unsubscribe when component unmounts)
     return () => {
-      if (subId) {
-        PCore.getMessagingServiceManager().unsubscribe(subId);
-      }
+
     };
   }, []);
 
